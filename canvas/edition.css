@@ -1,0 +1,8 @@
+.surfaceEdition{--accent:#ecc5ac;--accent2:#dcb393}
+.surfaceEdition .terminal{color:#f4bca1}
+.surfaceEdition .eyebrow{color:#ddc4af}
+.surfaceEdition .screening{background:linear-gradient(132deg,#271d21,#15161b 65%)}
+.surfaceEdition .depthCover{background:#251b1b;aspect-ratio:1.65}
+.surfaceEdition .depthCover img{object-fit:cover}
+.surfaceEdition .depthCover:after{border-color:#db9e6a6f;box-shadow:inset 0 0 44px #3b211f62}
+.surfaceEdition .indexTools .filters select,.surfaceEdition .searchField input{border-color:#695047}
