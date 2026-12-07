@@ -92,7 +92,7 @@ function requested(){
  const canonical=code==='film-26'||code==='film-27'?'film-25':code;
  return canonical?data.findIndex(x=>x.id===canonical):-1;
 }
-const initial=data.findIndex(x=>x.title==='The Glass and the Black Sun');
+const initial=data.findIndex(x=>x.id==='film-36');
 ui.collectMeta.textContent=data.length+' FILMS';
 ui.films.addEventListener('click',e=>{const b=e.target.closest('button[data-index]');if(b)openFilm(Number(b.dataset.index),{watch:true});});
 ui.filter.addEventListener('input',render);ui.shape.addEventListener('change',render);
