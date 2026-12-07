@@ -5,26 +5,55 @@
 <meta name="color-scheme" content="dark"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <title>Moving Image Archive | AD-HAM.COM</title>
 <link rel="icon" href="mark.svg" type="image/svg+xml"><link rel="stylesheet" href="archive.css?v=fullscreen1">
-<script src="catalog.js" defer></script><script src="showcase.js?v=fullscreen1" defer></script>
+<link rel="stylesheet" href="exhibit.css?v=1">
+<script src="catalog.js" defer></script><script src="showcase.js?v=fullscreen1" defer></script><script src="exhibit.js?v=1" defer></script>
 </head><body>
 <a class="skip" href="#collection">Skip to film index</a>
-<header class="mast shell"><a class="brand" href="./" aria-label="AD-HAM.COM archive home"><span class="prompt" aria-hidden="true">&gt;_</span> AD-HAM.COM</a><a href="#collection" class="indexlink">Film index <span aria-hidden="true">&#8599;</span></a></header>
-<main class="shell"><section class="intro" aria-labelledby="heading"><div>
-<p class="eyebrow"><span class="led"></span> PUBLIC SIGNAL <span class="muted">/</span> <span id="collectMeta">FILM ARCHIVE</span></p>
-<h1 id="heading">Moving Image<br><span>Archive<span class="terminal">.</span></span></h1>
-<p class="lede">Short films about pattern, perception, and what we miss on the first pass.</p>
-<a class="enter" href="#screening">Open screening room <span aria-hidden="true">&#8595;</span></a></div>
-<figure class="signal" aria-hidden="true"><img src="signal.svg" width="540" height="360" alt=""><figcaption><span>FIG. 01</span><span>FORM UNDER OBSERVATION</span></figcaption></figure></section>
+<header class="mast shell" id="top">
+  <a class="brand" href="./" aria-label="AD-HAM.COM archive home"><span class="prompt" aria-hidden="true">&gt;_</span><span>AD-HAM<span class="brand-dot">.</span>COM<small>MOVING IMAGE ARCHIVE</small></span></a>
+  <nav aria-label="Main navigation"><a class="indexlink" href="#screening">Screening room</a><a class="indexlink" href="#collection">Film index <span aria-hidden="true">&#8599;</span></a></nav>
+  <button class="motionButton" id="motionToggle" type="button" hidden aria-pressed="false"><span class="motionGlyph" aria-hidden="true"></span><span id="motionText">Pause artwork</span></button>
+</header>
+<main class="shell">
+<section class="intro" aria-labelledby="heading">
+  <div class="heroCopy">
+    <p class="eyebrow"><span class="led"></span> AN INDEPENDENT FILM ARCHIVE</p>
+    <h1 id="heading">Moving Image<span>Archive<span class="terminal">.</span></span></h1>
+    <p class="lede">A collection of small films about how a simple thing becomes something else.</p>
+    <div class="heroActions"><a class="enter primary" href="#screening"><span aria-hidden="true">&#9654;</span> Enter the screening room</a><a class="enter secondary" id="jumpMap" href="#collection">Explore the film map <span aria-hidden="true">&#8599;</span></a></div>
+  </div>
+  <figure class="signal" aria-hidden="true">
+    <div class="signalFrame"><canvas id="signalCanvas"></canvas><img id="signalFallback" src="signal.svg" width="540" height="360" alt=""></div>
+    <figcaption><span>FIG. 01 <i></i> SIGNAL STUDY</span><span>FORM IN MOTION</span></figcaption>
+  </figure>
+</section>
+<div class="archiveStrip" aria-label="Collection at a glance">
+  <span><b id="collectMeta">FILM ARCHIVE</b><small>THE COLLECTION</small></span>
+  <span><b id="totalRuntime">CURATED SHORTS</b><small>TOTAL RUN TIME</small></span>
+  <span><b>FULL-SCREEN</b><small>VIEWING FORMAT</small></span>
+  <a href="#collection"><b>FIND A FILM <i aria-hidden="true">&#8595;</i></b><small>SEARCH THE INDEX</small></a>
+</div>
 <section id="screening" class="screening" aria-labelledby="filmTitle">
 <div class="screenhead"><span><span class="led"></span> SCREENING ROOM</span><span id="filmChannel"></span></div>
 <div class="theatre"><video id="player" controls preload="metadata" playsinline draggable="false" disablePictureInPicture controlslist="nodownload noremoteplayback" disableRemotePlayback aria-label="Film player" hidden></video><div id="standby" class="filmStandby" hidden><img id="standbyImage" alt="" draggable="false"><button id="startFilm" type="button"><span aria-hidden="true">&#9654;</span> Play full screen</button></div><div id="rotateNotice" class="rotateNotice" role="status" tabindex="-1" hidden><svg aria-hidden="true" width="46" height="46" viewBox="0 0 46 46" fill="none"><rect x="8" y="9" width="15" height="26" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M30 10a12 12 0 0 1 8 11m0 0-4-4m4 4 4-4M29 26h10a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H21a3 3 0 0 1-3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>Turn your phone sideways to start playing.</strong><span>Turn off rotation lock if your screen doesn’t turn.</span></div></div>
-<div class="screenInfo"><div><h2 id="filmTitle">Select a film</h2><p class="spec" id="filmSpecs"></p></div>
+<div class="screenInfo"><div><p class="screenLabel">IN THE SCREENING ROOM</p><h2 id="filmTitle">Select a film</h2><p class="spec" id="filmSpecs"></p><p class="roomNote">Choose Play full screen when you’re ready. Leaving full screen ends playback.</p></div>
 <div class="transport"><button id="prev" type="button" aria-label="Previous film">&#8592;</button><button id="next" type="button" aria-label="Next film">&#8594;</button><button id="copy" type="button">Copy film link</button></div></div>
 <p class="error" id="playError" role="status" hidden>Couldn&rsquo;t play this film. Reload the page or try another browser.</p><p class="sr-only" role="status" id="copyStatus"></p></section>
 <section id="collection" class="collection" aria-labelledby="collectionTitle">
-<div class="collectionsTop"><div><p class="eyebrow muted">// BROWSE THE ARCHIVE</p><h2 id="collectionTitle">Film index<span class="terminal">.</span></h2></div><div class="filters">
-<label class="sr-only" for="filter">Search film titles</label><input id="filter" type="search" placeholder="Search films" autocomplete="off">
-<label class="sr-only" for="shape">Orientation</label><select id="shape"><option value="">All orientations</option><option>Landscape</option><option>Portrait</option><option>Square</option></select></div></div>
-<p id="results" class="spec" role="status"></p><div id="films" class="films"></div>
+  <div class="collectionsTop"><div><p class="eyebrow muted">THE COLLECTION</p><h2 id="collectionTitle">Film index<span class="terminal">.</span></h2></div><p class="indexIntro">Find a title, or follow a point of light to a film you haven’t seen.</p></div>
+  <div class="indexTools"><div class="filters">
+    <label class="sr-only" for="filter">Search film titles</label><div class="searchField"><input id="filter" type="search" placeholder="Search film titles" autocomplete="off"><kbd aria-hidden="true">/</kbd></div>
+    <label class="sr-only" for="shape">Orientation</label><select id="shape"><option value="">All orientations</option><option>Landscape</option><option>Portrait</option><option>Square</option></select>
+  </div><div id="viewControls" class="viewControls" role="group" aria-label="Archive view" hidden><button id="wallButton" aria-pressed="true" aria-controls="films" type="button">Film wall</button><button id="mapButton" aria-pressed="false" aria-controls="filmMap" type="button">Signal map</button></div></div>
+  <p id="results" class="spec" role="status"></p>
+  <div id="films" class="films"></div>
+  <div id="filmMap" class="filmMap" hidden>
+    <div class="mapField" id="mapField" aria-label="Film constellation">
+      <div class="mapLegend" aria-hidden="true"><span class="mapKey wide">Landscape</span><span class="mapKey tall">Portrait</span><span class="mapKey square">Square</span></div>
+      <p class="mapHint" aria-hidden="true">Select a point to preview its film.</p><svg id="mapLines" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+      <div class="mapPoints" id="mapPoints" role="group" aria-label="Film points. Use the arrow keys to move between points."></div>
+    </div>
+    <div class="mapDetail"><div class="mapPoster"><img id="mapPoster" alt=""></div><div class="mapText"><p class="eyebrow" id="mapFile">SIGNAL RECEIVED</p><h3 id="mapTitle" aria-live="polite"></h3><p class="spec" id="mapSpecs"></p><button class="enter primary" id="mapPlay" type="button"><span aria-hidden="true">&#9654;</span> Play full screen</button></div></div>
+  </div>
 <noscript><p>Enable JavaScript to browse the archive.</p></noscript></section></main>
-<footer class="shell"><a class="brand" href="./"><span class="prompt" aria-hidden="true">&gt;_</span> AD-HAM.COM</a><p>Public viewing copies. Original masters are not published.</p></footer></body></html>
+<footer class="shell"><div><a class="brand" href="./"><span class="prompt" aria-hidden="true">&gt;_</span> AD-HAM.COM</a><p>Public viewing copies. Original masters are not published.</p></div><a class="indexlink topLink" href="#top">Back to the top <span aria-hidden="true">&#8593;</span></a></footer></body></html>
