@@ -6,15 +6,15 @@
 <title>Moving Image Archive | AD-HAM.COM</title>
 <link rel="icon" href="mark.svg" type="image/svg+xml"><link rel="stylesheet" href="archive.css?v=fullscreen1">
 <link rel="stylesheet" href="exhibit.css?v=1"><link rel="stylesheet" href="collections.css?v=1">
-<script src="catalog.js" defer></script><script src="showcase.js?v=fullscreen1" defer></script><script src="exhibit.js?v=1" defer></script>
-<link rel="stylesheet" href="./batches.css?v=1"></head><body>
+<script src="catalog.js?v=all1" defer></script><script src="showcase.js?v=all1" defer></script><script src="exhibit.js?v=1" defer></script>
+<link rel="stylesheet" href="./batches.css?v=all1"><script type="module" src="./batch-nav.mjs?v=all1"></script></head><body>
 <a class="skip" href="#collection">Skip to film index</a>
 <header class="mast shell" id="top">
   <a class="brand" href="./" aria-label="AD-HAM.COM archive home"><span class="prompt" aria-hidden="true">&gt;_</span><span>AD-HAM<span class="brand-dot">.</span>COM<small>MOVING IMAGE ARCHIVE</small></span></a>
   <nav aria-label="Main navigation"><a class="indexlink" href="#screening">Screening room</a><a class="indexlink" href="#collection">Film index <span aria-hidden="true">&#8599;</span></a></nav>
   <button class="motionButton" id="motionToggle" type="button" hidden aria-pressed="false"><span class="motionGlyph" aria-hidden="true"></span><span id="motionText">Pause artwork</span></button>
 </header>
-<main class="shell"><nav class="batch-nav" aria-label="Film batches"><a href="./" aria-current="page"><small>Batch 1</small><span>Original Archive</span></a><a href="./3d/"><small>Batch 2</small><span>Films in Depth</span></a><a href="./canvas/"><small>Batch 3</small><span>On the Surface</span></a><a href="./second-light/"><small>Batch 4</small><span>Second Light</span></a></nav>
+<main class="shell"><nav class="batch-nav" aria-label="Film batches" data-batch="1"><a class="all-films-link" href="./films/"><small>Complete index</small><span>All Films</span></a><a href="./" aria-current="page"><small>Batch 1</small><span>Original Archive</span></a><a href="./3d/"><small>Batch 2</small><span>Films in Depth</span></a><a href="./canvas/"><small>Batch 3</small><span>On the Surface</span></a><a href="./second-light/"><small>Batch 4</small><span>Second Light</span></a></nav>
 <section class="intro" aria-labelledby="heading">
   <div class="heroCopy">
     <p class="eyebrow"><span class="led"></span> AN INDEPENDENT FILM ARCHIVE</p>
@@ -36,7 +36,7 @@
 <section id="screening" class="screening" aria-labelledby="filmTitle">
 <div class="screenhead"><span><span class="led"></span> SCREENING ROOM</span><span id="filmChannel"></span></div>
 <div class="theatre"><video id="player" controls preload="metadata" playsinline draggable="false" disablePictureInPicture controlslist="nodownload noremoteplayback" disableRemotePlayback aria-label="Film player" hidden></video><div id="standby" class="filmStandby" hidden><img id="standbyImage" alt="" draggable="false"><button id="startFilm" type="button"><span aria-hidden="true">&#9654;</span> Play full screen</button></div><div id="rotateNotice" class="rotateNotice" role="status" tabindex="-1" hidden><svg aria-hidden="true" width="46" height="46" viewBox="0 0 46 46" fill="none"><rect x="8" y="9" width="15" height="26" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M30 10a12 12 0 0 1 8 11m0 0-4-4m4 4 4-4M29 26h10a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H21a3 3 0 0 1-3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>Turn your phone sideways to start playing.</strong><span>Turn off rotation lock if your screen doesn’t turn.</span></div></div>
-<div class="screenInfo"><div><p class="screenLabel">IN THE SCREENING ROOM</p><h2 id="filmTitle">Select a film</h2><p class="spec" id="filmSpecs"></p><p class="roomNote">Choose Play full screen when you’re ready. Leaving full screen ends playback.</p></div>
+<div class="screenInfo"><div><p class="screenLabel">IN THE SCREENING ROOM</p><h2 id="filmTitle">Select a film</h2><p class="spec" id="filmSpecs"></p><div id="batch-film-note"></div><p class="roomNote">Choose Play full screen when you’re ready. Leaving full screen ends playback.</p></div>
 <div class="transport"><button id="prev" type="button" aria-label="Previous film">&#8592;</button><button id="next" type="button" aria-label="Next film">&#8594;</button><button id="copy" type="button">Copy film link</button></div></div>
 <p class="error" id="playError" role="status" hidden>Couldn&rsquo;t play this film. Reload the page or try another browser.</p><p class="sr-only" role="status" id="copyStatus"></p></section>
 <section id="collection" class="collection" aria-labelledby="collectionTitle">

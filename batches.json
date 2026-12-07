@@ -1,0 +1,22 @@
+[
+  {
+    "number": 1,
+    "title": "Original Archive",
+    "path": ""
+  },
+  {
+    "number": 2,
+    "title": "Films in Depth",
+    "path": "3d/"
+  },
+  {
+    "number": 3,
+    "title": "On the Surface",
+    "path": "canvas/"
+  },
+  {
+    "number": 4,
+    "title": "Second Light",
+    "path": "second-light/"
+  }
+]

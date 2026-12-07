@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="description" content="Explore every film in the Moving Image Archive, with descriptions, batches and mood filters.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>All Films | Moving Image Archive</title>
+<link rel="icon" href="../mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../batches.css?v=all1"><link rel="stylesheet" href="index.css?v=1"><script type="module" src="index.mjs?v=1"></script>
+</head><body>
+<a class="skip" href="#controls">Skip to film controls</a>
+<header class="wrap mast"><a class="brand" href="../"><strong>AD-HAM<span>.</span>COM</strong><small>MOVING IMAGE ARCHIVE</small></a><a class="mast-back" href="../">Archive home</a></header>
+<main class="wrap"><nav class="batch-nav" aria-label="Film batches"><a class="all-films-link" href="./" aria-current="page"><small>Complete index</small><span>All Films</span></a><a href="../"><small>Batch 1</small><span>Original Archive</span></a><a href="../3d/"><small>Batch 2</small><span>Films in Depth</span></a><a href="../canvas/"><small>Batch 3</small><span>On the Surface</span></a><a href="../second-light/"><small>Batch 4</small><span>Second Light</span></a></nav>
+<section class="hero" aria-labelledby="title">
+<div class="hero-copy"><p class="eyebrow">THE MOVING IMAGE ARCHIVE</p><h1 id="title">All Films<span>.</span></h1><p>Browse every film without switching collections. Find a mood, pick a batch, or see what fits the time you have.</p><div class="stats" aria-label="Archive totals"><span><b id="total">—</b> Films</span><span><b id="batches">—</b> Batches</span><span><b id="runtime">—</b> Runtime</span></div></div>
+<div class="hero-art" aria-hidden="true"><div class="contact contact-a"></div><div class="contact contact-b"></div><div class="contact contact-c"></div><div class="contact contact-d"></div><span>SELECTED FRAMES</span></div>
+</section>
+<section class="index" aria-label="Browse films">
+<form class="controls" id="controls" role="search">
+<div class="field search"><label for="search">Search the archive</label><input type="search" id="search" placeholder="Title, mood, or a detail you remember" autocomplete="off"></div>
+<div class="field"><label for="sort">Sort by</label><select id="sort"><option value="latest">Newest batch first</option><option value="earliest">Oldest batch first</option><option value="az">Title A to Z</option><option value="za">Title Z to A</option><option value="short">Shortest first</option><option value="long">Longest first</option></select></div>
+<div class="field"><label for="batch">Batch</label><select id="batch"><option value="">All batches</option></select></div>
+<div class="field"><label for="mood">Mood or style</label><select id="mood"><option value="">All moods and styles</option></select></div>
+<div class="field"><label for="category">Category</label><select id="category"><option value="">All categories</option></select></div>
+<div class="field"><label for="format">Format</label><select id="format"><option value="">All formats</option></select></div>
+<button type="reset" class="clear">Clear filters</button>
+</form>
+<p class="results" id="results" role="status">Loading the film catalog…</p>
+<div class="grid" id="grid"></div>
+</section></main>
+<dialog id="viewer" aria-labelledby="film-title"><div class="viewer-inner">
+<div class="viewer-top"><p class="eyebrow" id="film-batch"></p><button id="close" type="button" class="clear">Close</button></div>
+<h2 id="film-title"></h2><p id="film-desc"></p><p id="film-detail" class="detail"></p>
+<div id="theatre" class="theatre"><img id="still" alt="" draggable="false"><video id="video" controls playsinline preload="none" controlslist="nodownload noremoteplayback" disablepictureinpicture disableremoteplayback hidden></video></div>
+<p id="message" class="message" role="status"></p>
+<div class="viewer-actions"><button id="play" type="button" class="primary">Play full screen</button><a id="in-batch" href="../">Open in its batch</a></div>
+</div></dialog>
+<footer class="wrap foot"><span>Moving Image Archive</span><a href="../">Return to the archive</a></footer>
+<noscript><p class="wrap">Turn on JavaScript to sort and filter the catalog. The batch links above still work.</p></noscript>
+</body></html>

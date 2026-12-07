@@ -93,7 +93,7 @@ function openFilm(i,{watch=false,activate=watch,replace=false}={}){
  current=i;message('');
  ui.filmChannel.textContent='FILE / '+x.id.slice(-2);
  v.setAttribute('aria-label','Film player: '+x.title);
- ui.filmTitle.textContent=x.title;ui.filmSpecs.textContent=specs(x);
+ ui.filmTitle.textContent=x.title;ui.filmSpecs.textContent=specs(x);document.getElementById("batch-film-note")?.replaceChildren(shortNote(x,true));
  ui.prev.disabled=i===0;ui.next.disabled=i===data.length-1;
  const dest=new URL(location.href);dest.searchParams.set('film',x.id);
  if(activate&&dest.hash==='#collection')dest.hash='screening';
@@ -104,11 +104,21 @@ function openFilm(i,{watch=false,activate=watch,replace=false}={}){
   if(watch||!fits(x))requestPlayback();else ui.startFilm.focus({preventScroll:true});
  }
 }
+function shortNote(x,detail=false){
+ const d=document.createElement(detail?'p':'span');
+ d.className=detail?'batch-film-description selected-description':'batch-film-description';
+ d.textContent=x.description||'';
+ if(detail&&x.moods?.length){
+  const tags=document.createElement('span');tags.className='batch-film-tags';
+  tags.textContent=x.moods.join(' · ');d.append(tags);
+ }
+ return d;
+}
 function render(){
  const search=ui.filter.value.trim().toLowerCase(),shape=ui.shape.value,category=ui.category.value;
  const out=document.createDocumentFragment();let count=0;
  data.forEach((x,i)=>{
-  if((search&&!x.title.toLowerCase().includes(search))||(shape&&shape!==x.format)||(category&&category!==x.category))return;
+  if((search&&![x.title,x.description,x.category,...(x.moods||[])].join(" ").toLowerCase().includes(search))||(shape&&shape!==x.format)||(category&&category!==x.category))return;
   count++;
   const b=document.createElement('button');b.type='button';b.className='card';b.dataset.index=String(i);
   const art=document.createElement('span');art.className='art';
@@ -117,7 +127,7 @@ function render(){
   const caption=document.createElement('span');caption.className='caption';
   const title=document.createElement('strong');title.textContent=x.title;
   const spec=document.createElement('span');spec.className='spec';spec.textContent=x.category+'  /  '+specs(x);
-  art.append(img,index);caption.append(title,spec);b.append(art,caption);out.append(b);
+  art.append(img,index);caption.append(title,spec,shortNote(x));b.append(art,caption);out.append(b);
  });
  ui.films.replaceChildren(out);
  ui.results.textContent=count?count+' of '+data.length+' films':'No films match these filters.';
