@@ -1,7 +1,7 @@
 'use strict';
 const data=Array.isArray(window.ARCHIVE_FILMS)?window.ARCHIVE_FILMS:[];
 const id=x=>document.getElementById(x);
-const ui=Object.fromEntries(['collectMeta','filmChannel','player','filmTitle','filmSpecs','playError','prev','next','copy','copyStatus','filter','shape','category','results','films','screening','rotateNotice','standby','standbyImage','startFilm','collection'].map(k=>[k,id(k)]));
+const ui=Object.fromEntries(['collectMeta','filmChannel','player','filmTitle','filmSpecs','playError','prev','next','copy','copyStatus','filter','shape','category','results','films','screening','rotateNotice','standby','standbyImage','startFilm','collection','filmNotes','moodFilter','moodOptions','resetMood'].map(k=>[k,id(k)]));
 const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const coarse=matchMedia('(any-pointer: coarse)'), portrait=matchMedia('(orientation: portrait)'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let current=-1, session='idle', native=false, attempt=0;
@@ -12,6 +12,42 @@ const upright=()=>screen.orientation?.type?.startsWith('portrait')??portrait.mat
 const fits=x=>!(isPhone()&&x.format!=='Portrait'&&upright());
 const standard=()=>typeof theatre.requestFullscreen==='function'&&document.fullscreenEnabled!==false;
 const fullscreen=()=>document.fullscreenElement===theatre||document.fullscreenElement===v||native||v.webkitDisplayingFullscreen===true;
+const moodOrder=['Sad','Joyful','Tender','Hopeful','Bittersweet','Reflective','Motivating','Unsettling','Weird','High energy','Occult imagery','Symbolic','Geometric'];
+const pickedMoods=new Set();
+const moodCounts=new Map();
+for(const film of data)for(const mood of film.moods)moodCounts.set(mood,(moodCounts.get(mood)||0)+1);
+function filmMetadata(film,compact=false){
+ const d=document.createElement(compact?'span':'p');d.className='filmDescription';d.textContent=film.description;
+ const key=document.createElement('span');key.className='sourceLabel';
+ key.textContent='Source prompt '+String(film.sourcePrompt.number).padStart(2,'0');
+ const summary=document.createElement('span');summary.className='sourceSummary';summary.textContent=film.sourcePrompt.publicSummary;
+ const src=document.createElement(compact?'span':'p');src.className='filmSource';src.append(key,' · ',summary);
+ const moods=document.createElement('span');moods.className='filmMoods';
+ for(const mood of film.moods){const tag=document.createElement('span');tag.className='filmMood';tag.textContent=mood;moods.append(tag);}
+ return [d,src,moods];
+}
+function addMoodControls(){
+ for(const mood of moodOrder.filter(m=>moodCounts.has(m))){
+  const button=document.createElement('button');
+  button.type='button';button.dataset.mood=mood;button.setAttribute('aria-pressed','false');
+  button.append(mood);const count=document.createElement('span');count.className='moodCount';
+  count.setAttribute('aria-hidden','true');count.textContent=moodCounts.get(mood);button.append(count);
+  button.addEventListener('click',()=>{
+   if(pickedMoods.has(mood))pickedMoods.delete(mood);else pickedMoods.add(mood);
+   button.setAttribute('aria-pressed',String(pickedMoods.has(mood)));
+   ui.resetMood.hidden=pickedMoods.size===0;
+   render();
+  });
+  ui.moodOptions.append(button);
+ }
+ ui.resetMood.addEventListener('click',()=>{
+  pickedMoods.clear();
+  ui.moodOptions.querySelectorAll('[aria-pressed=true]').forEach(b=>b.setAttribute('aria-pressed','false'));
+  ui.moodOptions.querySelector('button')?.focus({preventScroll:true});
+  ui.resetMood.hidden=true;render();
+ });
+ ui.moodFilter.hidden=!ui.moodOptions.childElementCount;
+}
 function specs(x){return fmt(x.duration)+'  /  '+x.format;}
 function setActive(){for(const x of ui.films.querySelectorAll('.card'))x.setAttribute('aria-current',String(Number(x.dataset.index)===current));}
 function message(text){ui.playError.textContent=text;ui.playError.hidden=!text;}
@@ -94,6 +130,7 @@ function openFilm(i,{watch=false,activate=watch,replace=false}={}){
  ui.filmChannel.textContent='FILE / '+x.id.slice(-2);
  v.setAttribute('aria-label','Film player: '+x.title);
  ui.filmTitle.textContent=x.title;ui.filmSpecs.textContent=specs(x);
+ ui.filmNotes.replaceChildren(...filmMetadata(x));
  ui.prev.disabled=i===0;ui.next.disabled=i===data.length-1;
  const dest=new URL(location.href);dest.searchParams.set('film',x.id);
  if(activate&&dest.hash==='#collection')dest.hash='screening';
@@ -108,7 +145,8 @@ function render(){
  const search=ui.filter.value.trim().toLowerCase(),shape=ui.shape.value,category=ui.category.value;
  const out=document.createDocumentFragment();let count=0;
  data.forEach((x,i)=>{
-  if((search&&!x.title.toLowerCase().includes(search))||(shape&&shape!==x.format)||(category&&category!==x.category))return;
+  const note=[x.title,x.description,x.sourcePrompt.publicSummary,'source prompt '+String(x.sourcePrompt.number).padStart(2,'0'),...x.moods].join(' ').toLowerCase();
+  if((search&&!note.includes(search))||(shape&&shape!==x.format)||(category&&category!==x.category)||(pickedMoods.size&&!x.moods.some(m=>pickedMoods.has(m))))return;
   count++;
   const b=document.createElement('button');b.type='button';b.className='card';b.dataset.index=String(i);
   const art=document.createElement('span');art.className='art';
@@ -117,11 +155,12 @@ function render(){
   const caption=document.createElement('span');caption.className='caption';
   const title=document.createElement('strong');title.textContent=x.title;
   const spec=document.createElement('span');spec.className='spec';spec.textContent=x.category+'  /  '+specs(x);
-  art.append(img,index);caption.append(title,spec);b.append(art,caption);out.append(b);
+  art.append(img,index);caption.append(title,spec,...filmMetadata(x,true));b.append(art,caption);out.append(b);
  });
  ui.films.replaceChildren(out);
  ui.results.textContent=count?count+' of '+data.length+' films':'No films match these filters.';
  setActive();
+ ui.films.dispatchEvent(new Event('catalogue-filtered'));
 }
 function requested(){
  const code=new URL(location.href).searchParams.get('film');
@@ -150,4 +189,4 @@ for(const type of ['play','playing'])v.addEventListener(type,()=>{
 });
 addEventListener('pagehide',()=>endSession(false));
 addEventListener('popstate',()=>openFilm(requested()>=0?requested():Math.max(0,initial),{replace:true}));
-render();openFilm(requested()>=0?requested():Math.max(0,initial),{replace:true});
+addMoodControls();render();openFilm(requested()>=0?requested():Math.max(0,initial),{replace:true});

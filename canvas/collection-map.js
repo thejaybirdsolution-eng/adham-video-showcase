@@ -51,7 +51,8 @@ function pick(i,focus=false){
  $('mapFile').textContent=x?'FILE / '+x.id.slice(-2):'NO MATCHES';
  $('mapTitle').textContent=x?x.title:'No films match';
  const duration=x?Math.floor(x.duration/60)+':'+String(x.duration%60).padStart(2,'0'):'';
- $('mapSpecs').textContent=x?duration+'  /  '+x.format+'  /  '+x.category:'Try a different title, category, or orientation.';
+ $('mapSpecs').textContent=x?duration+'  /  '+x.format+'  /  '+x.category:'Try changing the search or filters.';
+ $('mapNotes').replaceChildren(...(x?filmMetadata(x):[]));
  if(x&&p.getAttribute('src')!==x.poster)p.src=x.poster;
  if(!x)p.removeAttribute('src');
  p.hidden=!x;mapPlay.disabled=!x;
@@ -89,7 +90,7 @@ if(films.length&&controls){
  controls.hidden=false;
  wallButton.addEventListener('click',()=>mode(false));mapButton.addEventListener('click',()=>mode(true));
  jump.addEventListener('click',()=>mode(true));
- filter.addEventListener('input',refresh);shape.addEventListener('change',refresh);$('category').addEventListener('change',refresh);
+ wall.addEventListener('catalogue-filtered',refresh);
  points.addEventListener('keydown',e=>{
   const start=Number(e.target.dataset.filmIndex);
   if(!Number.isInteger(start))return;
