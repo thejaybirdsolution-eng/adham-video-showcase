@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="AD-HAM.COM moving-image archive: short films, geometry studies, and visual experiments.">
+<meta name="color-scheme" content="dark"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Moving Image Archive · AD-HAM.COM</title><link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="showcase.css"><script src="catalog.js" defer></script><script src="showcase.js" defer></script>
+</head><body>
+<a class="skip" href="#collection">Skip to the collection</a>
+<header class="mast wrap"><a class="wordmark" href="./" aria-label="AD-HAM.COM moving image archive home"><img alt="" src="mark.svg" width="36" height="36"><span>AD-HAM.COM</span></a><a href="#collection" class="nav-link">Film index <span aria-hidden="true">↘</span></a></header>
+<main class="wrap">
+<section class="intro" aria-labelledby="heading">
+<div class="edition"><span class="status-dot"></span> PUBLIC VIEWING EDITION <span class="ed-divider"></span> <span id="collectMeta">VIDEO COLLECTION</span></div>
+<h1 id="heading">Moving image<br><em>archive.</em></h1>
+<p>Short films and geometry studies. An archive of shapes, motion, and the moments where they become something else.</p>
+</section>
+<section id="screening" class="screening" aria-labelledby="filmTitle">
+<div class="theatre"><video id="player" controls preload="metadata" playsinline controlslist="nodownload noremoteplayback" disableRemotePlayback></video></div>
+<div class="screenInfo"><div class="now"><i></i> NOW SCREENING</div><h2 id="filmTitle">Select a film</h2><p class="spec" id="filmSpecs"></p><p class="error" id="playError" role="status" hidden>Playback did not start. Try loading the film again or using another browser.</p>
+<div class="transport"><button id="prev" type="button" aria-label="Previous film">←</button><button id="next" type="button" aria-label="Next film">→</button><button id="copy" type="button">Copy film link</button></div><p class="sr-only" role="status" id="copyStatus"></p></div>
+</section>
+<section id="collection" class="collection" aria-labelledby="collectionTitle">
+<div class="collectionsTop"><div><div class="edition">THE COLLECTION <span class="ed-divider"></span> 01</div><h2 id="collectionTitle">Film index</h2></div><div class="filters"><label class="sr-only" for="filter">Search film titles</label><input id="filter" type="search" placeholder="Search films"><label class="sr-only" for="shape">Orientation</label><select id="shape"><option value="">All orientations</option><option>Landscape</option><option>Portrait</option><option>Square</option></select></div></div>
+<p id="results" class="spec" role="status"></p><div id="films" class="films"></div>
+<noscript><p>Enable JavaScript to browse the archive.</p></noscript>
+</section></main>
+<footer class="wrap"><span>AD-HAM.COM</span><p>Public viewing copies are watermarked in the video itself. Original masters are not published here.</p></footer>
+</body></html>
