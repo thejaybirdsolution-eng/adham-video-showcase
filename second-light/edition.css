@@ -1,0 +1,8 @@
+.directorsEdition{--accent:#bfeada;--accent2:#86b9c5}
+.directorsEdition .terminal{color:#c0e9db}
+.directorsEdition .eyebrow{color:#abcbc8}
+.directorsEdition .screening{background:linear-gradient(132deg,#1c2f32,#15161b 65%)}
+.directorsEdition .depthCover{background:#151f27;aspect-ratio:1.65}
+.directorsEdition .depthCover img{object-fit:cover}
+.directorsEdition .depthCover:after{border-color:#a3d9ca77;box-shadow:inset 0 0 44px #1e314d62}
+.directorsEdition .indexTools .filters select,.directorsEdition .searchField input{border-color:#57757a}
